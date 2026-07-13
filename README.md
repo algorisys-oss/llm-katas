@@ -1,4 +1,4 @@
-# Build LLM from Scratch
+# Build a Tiny LLM from Scratch
 
 A hands-on course that takes a Python beginner from NumPy to a from-scratch Tiny
 LLM and agentic systems — taught Socratically (question → predict → run →
@@ -9,8 +9,9 @@ and the **Markdown source** they're both generated from.
 
 | Path | What it is |
 |---|---|
-| [`content/`](content/) | **The tutorial — canonical source.** One Markdown file per kata (`content/<phase>/<CC>-<SS>-<slug>.md` with YAML frontmatter), 12 phases · 39 chapters · 214 katas. Edit here. |
+| [`content/`](content/) | **The tutorial — canonical source.** One Markdown file per kata (`content/<phase>/<CC>-<SS>-<slug>.md` with YAML frontmatter), 12 phases · 39 chapters · 231 katas. Edit here. |
 | `docs/ai-ml-using-socratic-teaching.pdf` | The book, generated from `content/` (A4, 153 pp., typeset math + syntax-highlighted code). |
+| [`src/transformer/tinyllm.py`](src/transformer/tinyllm.py) | The **complete TinyLLM reference** — chapter 21 assembled into one runnable file (train / generate CLI) so you can diff your build against a known-good version. |
 | [`app/`](app/) | The **interactive kata platform** — a 100% static site that runs the Python cells in your browser. |
 | [`scripts/`](scripts/) | Content pipeline (see below). |
 | [`ERRATA.md`](ERRATA.md) | Errata & patch list — every correction and addition made to the tutorial, with status. |
@@ -91,9 +92,11 @@ is newer.)
 - Every code cell was **executed** against Pyodide while building the platform,
   which surfaced and fixed three real issues (§17.5 causal-mask shape bug, §17.7
   inert snippet, §9.6 dataset-download dependency).
-- Coverage: of 74 in-browser cells, **66 run standalone-clean**; the other 8 are
-  intentional illustrative fragments (API sketches / code excerpts), noted in
-  ERRATA §D.
+- Coverage: the current bundle has **95 in-browser (Pyodide) cells** and **45
+  run-locally cells**. The original end-to-end execution audit covered 74
+  in-browser cells (66 standalone-clean; 8 intentional illustrative fragments —
+  API sketches / code excerpts, noted in ERRATA §D); cells added since that audit
+  have not been individually re-verified.
 
 ## Related projects
 

@@ -3,7 +3,7 @@ kind: "intro"
 id: "intro"
 title: "Introduction"
 ---
-# Build LLM from Scratch
+# Build a Tiny LLM from Scratch
 ## A detailed, step-by-step, Socratic tutorial from NumPy to Tiny LLMs and agentic systems
 
 > **Audience:** A Python beginner who wants to understand not only *what to type*, but *why each idea works*.

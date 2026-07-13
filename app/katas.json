@@ -1,14 +1,14 @@
 {
  "meta": {
-  "title": "Build LLM from Scratch",
+  "title": "Build a Tiny LLM from Scratch",
   "subtitle": "From NumPy to Tiny LLMs and agentic systems",
   "source": "content/",
   "counts": {
    "phases": 12,
    "chapters": 39,
-   "katas": 228,
-   "code_pyodide": 93,
-   "code_local": 44
+   "katas": 231,
+   "code_pyodide": 95,
+   "code_local": 45
   }
  },
  "phases": [
@@ -19,7 +19,7 @@
    "overview_blocks": [
     {
      "type": "prose",
-     "html": "<h2>Build LLM from Scratch</h2>\n<h2>A detailed, step-by-step, Socratic tutorial from NumPy to Tiny LLMs and agentic systems</h2>\n<blockquote>\n<p><strong>Audience:</strong> A Python beginner who wants to understand not only <em>what to type</em>, but <em>why each idea works</em>.</p>\n<p><strong>Style:</strong> Every chapter uses questions, predictions, small experiments, explanations, mistakes to avoid, and exercises.</p>\n<p><strong>Outcome:</strong> By the end, you will have built a numerical-processing lab, a linear-regression predictor, a spam classifier, a miniature Transformer language model, a sampling engine, a local-model client, and a basic MCP/A2A mental model.</p>\n</blockquote>\n<hr />\n<h2>How to use this tutorial</h2>\n<p>Do not read it like a blog post. Use this loop:</p>\n<ol>\n<li>Read the <strong>Socratic question</strong>.</li>\n<li>Pause and answer before scrolling.</li>\n<li>Predict the output of the code.</li>\n<li>Run the code.</li>\n<li>Explain any difference between your prediction and the result.</li>\n<li>Complete the checkpoint without copying.</li>\n</ol>\n<p>A useful learning rule is:</p>\n<blockquote>\n<p><strong>Prediction → Experiment → Explanation → Modification</strong></p>\n</blockquote>\n<p>The modification step matters. Change one value and ask what should happen. Machine learning becomes understandable when you can predict the direction of change.</p>\n<hr />"
+     "html": "<h2>Build a Tiny LLM from Scratch</h2>\n<h2>A detailed, step-by-step, Socratic tutorial from NumPy to Tiny LLMs and agentic systems</h2>\n<blockquote>\n<p><strong>Audience:</strong> A Python beginner who wants to understand not only <em>what to type</em>, but <em>why each idea works</em>.</p>\n<p><strong>Style:</strong> Every chapter uses questions, predictions, small experiments, explanations, mistakes to avoid, and exercises.</p>\n<p><strong>Outcome:</strong> By the end, you will have built a numerical-processing lab, a linear-regression predictor, a spam classifier, a miniature Transformer language model, a sampling engine, a local-model client, and a basic MCP/A2A mental model.</p>\n</blockquote>\n<hr />\n<h2>How to use this tutorial</h2>\n<p>Do not read it like a blog post. Use this loop:</p>\n<ol>\n<li>Read the <strong>Socratic question</strong>.</li>\n<li>Pause and answer before scrolling.</li>\n<li>Predict the output of the code.</li>\n<li>Run the code.</li>\n<li>Explain any difference between your prediction and the result.</li>\n<li>Complete the checkpoint without copying.</li>\n</ol>\n<p>A useful learning rule is:</p>\n<blockquote>\n<p><strong>Prediction → Experiment → Explanation → Modification</strong></p>\n</blockquote>\n<p>The modification step matters. Change one value and ask what should happen. Machine learning becomes understandable when you can predict the direction of change.</p>\n<hr />"
     }
    ]
   },
@@ -4013,6 +4013,91 @@
         }
        ],
        "runtime": "reading"
+      },
+      {
+       "id": "22-12",
+       "number": "22.12",
+       "title": "Subword tokenization",
+       "blocks": [
+        {
+         "type": "prose",
+         "html": "<p>The <code>CharacterTokenizer</code> (21.2) is the smallest possible vocabulary — one id per\ncharacter. That is easy to reason about, but it makes every sequence long and\nforces the model to relearn common spellings from scratch. Real LLMs use\n<strong>subword</strong> tokenization: they learn a vocabulary of frequent character chunks so\nthat <code>\"the\"</code> can become a single token while a rare word still decomposes into\npieces. Nothing is ever out-of-vocabulary because the characters remain as a\nfallback.</p>\n<p>Byte-Pair Encoding (BPE) learns that vocabulary by repeatedly merging the most\nfrequent adjacent pair of tokens. Here is the whole idea in a few lines — start\nfrom characters, then merge:</p>"
+        },
+        {
+         "type": "code",
+         "lang": "python",
+         "source": "from collections import Counter\n\ndef adjacent_pairs(tokens):\n    return Counter(zip(tokens, tokens[1:]))\n\ndef merge_pair(tokens, pair):\n    merged, i = [], 0\n    while i < len(tokens):\n        if i < len(tokens) - 1 and (tokens[i], tokens[i + 1]) == pair:\n            merged.append(tokens[i] + tokens[i + 1])   # glue the pair together\n            i += 2\n        else:\n            merged.append(tokens[i])\n            i += 1\n    return merged\n\ntext = \"reading a reader rereads the readable reader\"\ntokens = list(text)                      # start: one token per character\nprint(f\"start: {len(tokens)} tokens, vocabulary {len(set(tokens))}\")\n\nfor step in range(6):\n    pairs = adjacent_pairs(tokens)\n    (best, count), = pairs.most_common(1)\n    if count < 2:                        # nothing worth merging any more\n        break\n    tokens = merge_pair(tokens, best)\n    glued = best[0] + best[1]\n    print(f\"merge {step + 1}: {best[0]!r}+{best[1]!r} -> {glued!r:8}  {len(tokens)} tokens\")\n\nprint(\"final tokens:\", tokens)",
+         "runtime": "pyodide"
+        },
+        {
+         "type": "prose",
+         "html": "<p>Each merge grows the vocabulary by one entry and shortens the sequence. Watch the\nmerges assemble a word from the bottom up: <code>\"re\"</code> → <code>\"rea\"</code> → <code>\"read\"</code> → <code>\" read\"</code>\n→ <code>\" reader\"</code>. Those are exactly the frequent chunks a character model wasted\ncapacity re-deriving one letter at a time.</p>\n<p><strong>Question:</strong> A shorter sequence for the same text — why does that directly help a\nTransformer?</p>\n<details>\n<summary>Answer</summary>\n\nAttention cost grows with the square of the sequence length (22.11), and the\ncontext window `block_size` holds a fixed number of *tokens*. Fewer tokens per\nsentence means cheaper attention and more actual text inside the same context.\n\n</details>\n\n<p>Production tokenizers (GPT's <code>tiktoken</code>, SentencePiece) are this same merge idea\nrun to tens of thousands of merges over a huge corpus, operating on raw bytes so\nevery possible input is representable. Swapping <code>CharacterTokenizer</code> for one of\nthose — keeping the rest of TinyLLM unchanged — is the single highest-leverage\nstep toward a modern model.</p>\n<hr />"
+        }
+       ],
+       "runtime": "pyodide"
+      },
+      {
+       "id": "22-13",
+       "number": "22.13",
+       "title": "Learning-rate warmup and decay",
+       "blocks": [
+        {
+         "type": "prose",
+         "html": "<p>The training loop (21.12) used a single constant learning rate for every step.\nThat works for a tiny run, but real training almost always <strong>schedules</strong> the\nlearning rate: a short linear <em>warmup</em> from near-zero (the freshly initialized\nweights are fragile, and a large first step can wreck them), then a smooth\n<em>cosine decay</em> toward zero so the model settles into a minimum instead of\nbouncing around it.</p>\n<p>The schedule is just a function of the step — no PyTorch required to understand\nit:</p>"
+        },
+        {
+         "type": "code",
+         "lang": "python",
+         "source": "import math\n\ndef learning_rate(step, base_lr, warmup_steps, max_steps, min_lr=0.0):\n    if step < warmup_steps:                                  # linear warmup\n        return base_lr * (step + 1) / warmup_steps\n    if step > max_steps:                                     # after the run\n        return min_lr\n    progress = (step - warmup_steps) / (max_steps - warmup_steps)\n    cosine = 0.5 * (1.0 + math.cos(math.pi * progress))      # 1.0 -> 0.0\n    return min_lr + (base_lr - min_lr) * cosine\n\nfor step in [0, 25, 50, 100, 500, 1000, 1500, 2000]:\n    lr = learning_rate(step, base_lr=3e-4, warmup_steps=100, max_steps=2000)\n    bar = \"#\" * round(lr / 3e-4 * 40)\n    print(f\"step {step:5d}  lr = {lr:.2e}  {bar}\")",
+         "runtime": "pyodide"
+        },
+        {
+         "type": "prose",
+         "html": "<p>Watch the printed bars climb during the first 100 warmup steps, peak at\n<code>base_lr</code>, then fall away as the cosine decays.</p>\n<p>Wiring it into TinyLLM is one block at the top of the training loop, before\n<code>model(x, y)</code> — set the rate on the optimizer for this step:</p>"
+        },
+        {
+         "type": "static-code",
+         "lang": "text",
+         "source": "lr = learning_rate(step, config.learning_rate, warmup_steps, config.max_steps)\nfor group in optimizer.param_groups:\n    group[\"lr\"] = lr"
+        },
+        {
+         "type": "prose",
+         "html": "<p><strong>Question:</strong> Why warm up at all — why not start at the full learning rate?</p>\n<details>\n<summary>Answer</summary>\n\nAt step 0 the weights are random and the loss gradients are large and noisy. A\nfull-size step in that regime can push the model into a bad region it never\nrecovers from. Warmup lets the optimizer's moment estimates (AdamW) stabilize on\nsmall steps before the rate reaches full size.\n\n</details>\n\n<hr />"
+        }
+       ],
+       "runtime": "pyodide"
+      },
+      {
+       "id": "22-14",
+       "number": "22.14",
+       "title": "A minimal evaluation harness",
+       "blocks": [
+        {
+         "type": "prose",
+         "html": "<p>Watching the loss scroll by (21.12) tells you training is progressing, but it\ndoes not give you one comparable number per checkpoint. An <strong>evaluation harness</strong>\ndoes: it turns a model into a small, repeatable score card so you can say\n<em>\"checkpoint B is better than checkpoint A\"</em> with evidence instead of impressions.</p>\n<p>The minimum useful harness combines two things you already built — held-out\nperplexity (22.6, a quantitative score) and a fixed-prompt sample (a qualitative\nsniff test) — behind one call:</p>"
+        },
+        {
+         "type": "code",
+         "lang": "python",
+         "source": "import math\nimport torch\n\n@torch.no_grad()\ndef evaluate(model, tokenizer, dataset, config, device, *, prompt, sample_tokens=200):\n    model.eval()\n\n    losses = []                                   # held-out (validation) loss\n    for _ in range(config.eval_batches):\n        x, y = dataset.batch(\n            \"validation\", config.batch_size, config.block_size, device\n        )\n        _, loss = model(x, y)\n        losses.append(loss.item())\n    validation_loss = sum(losses) / len(losses)\n\n    ids = torch.tensor(\n        [tokenizer.encode(prompt)], dtype=torch.long, device=device\n    )\n    generated = model.generate(\n        ids, max_new_tokens=sample_tokens, temperature=0.8, top_k=20\n    )\n    sample = tokenizer.decode(generated[0].tolist())\n\n    return {\n        \"validation_loss\": validation_loss,\n        \"perplexity\": math.exp(validation_loss),\n        \"sample\": sample,\n    }",
+         "runtime": "local",
+         "reason": "uses PyTorch"
+        },
+        {
+         "type": "prose",
+         "html": "<p>Call it after training and print the card:</p>"
+        },
+        {
+         "type": "static-code",
+         "lang": "text",
+         "source": "report = evaluate(model, tokenizer, dataset, config, device, prompt=\"The \")\nprint(f\"val loss   : {report['validation_loss']:.4f}\")\nprint(f\"perplexity : {report['perplexity']:.2f}\")\nprint(f\"sample     : {report['sample']!r}\")"
+        },
+        {
+         "type": "prose",
+         "html": "<p>Because the validation batches and the sample prompt are held fixed, two\ncheckpoints become directly comparable. That is the whole discipline behind the\neval suites used on large models — held-out loss for a trend line, plus fixed\nprompts a human still reads, so a lower loss that produces worse text cannot slip\nby unnoticed.</p>\n<p><strong>Question:</strong> Why keep the qualitative sample if perplexity already dropped?</p>\n<details>\n<summary>Answer</summary>\n\nPerplexity measures average next-token surprise, not usefulness. A model can post\na slightly lower loss while producing repetitive or degenerate text (or the\ntokenizer/eval set changed and the numbers are no longer comparable). The fixed\nsample is the cheap guard that keeps the metric honest.\n\n</details>\n\n<hr />"
+        }
+       ],
+       "runtime": "local"
       }
      ],
      "intro_blocks": []
@@ -5330,7 +5415,7 @@
      "intro_blocks": [
       {
        "type": "prose",
-       "html": "<ol>\n<li>Replace character tokenization with a subword tokenizer.</li>\n<li>Add learning-rate warmup and decay.</li>\n<li>Plot train/validation loss.</li>\n<li>Add KV caching to TinyLLM generation.</li>\n<li>Compare learned and sinusoidal positions.</li>\n<li>Visualize attention matrices.</li>\n<li>Add model quantization for local inference.</li>\n<li>Build a retrieval system over your notes.</li>\n<li>Expose safe study tools through MCP.</li>\n<li>Wrap a specialist agent with the official A2A SDK.</li>\n<li>Add an evaluation harness that compares local and hosted models.</li>\n<li>Measure latency, memory, and quality rather than relying on impressions.</li>\n</ol>\n<hr />"
+       "html": "<ol>\n<li>Subword tokenization is now a core kata (§22.12) — take it further by training a\n   full BPE vocabulary with <code>tiktoken</code> or SentencePiece and retraining TinyLLM on it.</li>\n<li>Learning-rate warmup and decay is now a core kata (§22.13) — compare its loss\n   curve against the constant-rate baseline, and try a one-cycle schedule.</li>\n<li>Plot train/validation loss.</li>\n<li>Add KV caching to TinyLLM generation.</li>\n<li>Compare learned and sinusoidal positions.</li>\n<li>Visualize attention matrices.</li>\n<li>Add model quantization for local inference.</li>\n<li>Build a retrieval system over your notes.</li>\n<li>Expose safe study tools through MCP.</li>\n<li>Wrap a specialist agent with the official A2A SDK.</li>\n<li>Extend the minimal evaluation harness (§22.14) to also score a <em>hosted</em> model on\n    the same fixed prompts, so local and hosted models get one comparable score card.</li>\n<li>Measure latency, memory, and quality rather than relying on impressions.</li>\n</ol>\n<hr />"
       }
      ]
     },

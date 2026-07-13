@@ -230,7 +230,7 @@ out_phases = [p for p in out_phases if p["chapters"] or p.get("overview_blocks")
 
 out = {
     "meta": {
-        "title": "Build LLM from Scratch",
+        "title": "Build a Tiny LLM from Scratch",
         "subtitle": "From NumPy to Tiny LLMs and agentic systems",
         "source": "content/",
         "counts": counts,
