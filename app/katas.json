@@ -1,6 +1,6 @@
 {
  "meta": {
-  "title": "AI/ML Using Socratic Teaching",
+  "title": "Build LLM from Scratch",
   "subtitle": "From NumPy to Tiny LLMs and agentic systems",
   "source": "content/",
   "counts": {
@@ -19,7 +19,7 @@
    "overview_blocks": [
     {
      "type": "prose",
-     "html": "<h2>ML/AI Using Python</h2>\n<h2>A detailed, step-by-step, Socratic tutorial from NumPy to Tiny LLMs and agentic systems</h2>\n<blockquote>\n<p><strong>Audience:</strong> A Python beginner who wants to understand not only <em>what to type</em>, but <em>why each idea works</em>.</p>\n<p><strong>Style:</strong> Every chapter uses questions, predictions, small experiments, explanations, mistakes to avoid, and exercises.</p>\n<p><strong>Outcome:</strong> By the end, you will have built a numerical-processing lab, a linear-regression predictor, a spam classifier, a miniature Transformer language model, a sampling engine, a local-model client, and a basic MCP/A2A mental model.</p>\n</blockquote>\n<hr />\n<h2>How to use this tutorial</h2>\n<p>Do not read it like a blog post. Use this loop:</p>\n<ol>\n<li>Read the <strong>Socratic question</strong>.</li>\n<li>Pause and answer before scrolling.</li>\n<li>Predict the output of the code.</li>\n<li>Run the code.</li>\n<li>Explain any difference between your prediction and the result.</li>\n<li>Complete the checkpoint without copying.</li>\n</ol>\n<p>A useful learning rule is:</p>\n<blockquote>\n<p><strong>Prediction → Experiment → Explanation → Modification</strong></p>\n</blockquote>\n<p>The modification step matters. Change one value and ask what should happen. Machine learning becomes understandable when you can predict the direction of change.</p>\n<hr />"
+     "html": "<h2>Build LLM from Scratch</h2>\n<h2>A detailed, step-by-step, Socratic tutorial from NumPy to Tiny LLMs and agentic systems</h2>\n<blockquote>\n<p><strong>Audience:</strong> A Python beginner who wants to understand not only <em>what to type</em>, but <em>why each idea works</em>.</p>\n<p><strong>Style:</strong> Every chapter uses questions, predictions, small experiments, explanations, mistakes to avoid, and exercises.</p>\n<p><strong>Outcome:</strong> By the end, you will have built a numerical-processing lab, a linear-regression predictor, a spam classifier, a miniature Transformer language model, a sampling engine, a local-model client, and a basic MCP/A2A mental model.</p>\n</blockquote>\n<hr />\n<h2>How to use this tutorial</h2>\n<p>Do not read it like a blog post. Use this loop:</p>\n<ol>\n<li>Read the <strong>Socratic question</strong>.</li>\n<li>Pause and answer before scrolling.</li>\n<li>Predict the output of the code.</li>\n<li>Run the code.</li>\n<li>Explain any difference between your prediction and the result.</li>\n<li>Complete the checkpoint without copying.</li>\n</ol>\n<p>A useful learning rule is:</p>\n<blockquote>\n<p><strong>Prediction → Experiment → Explanation → Modification</strong></p>\n</blockquote>\n<p>The modification step matters. Change one value and ask what should happen. Machine learning becomes understandable when you can predict the direction of change.</p>\n<hr />"
     }
    ]
   },

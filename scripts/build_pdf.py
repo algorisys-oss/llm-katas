@@ -75,7 +75,7 @@ html = f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>AI/ML Using Socratic Teaching</title>
+<title>Build LLM from Scratch</title>
 <script>
 window.MathJax = {{
   tex: {{ displayMath: [['\\\\[', '\\\\]']], inlineMath: [['\\\\(', '\\\\)']] }},

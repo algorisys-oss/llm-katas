@@ -1,4 +1,4 @@
-# AI/ML Using Socratic Teaching
+# Build LLM from Scratch
 
 A hands-on course that takes a Python beginner from NumPy to a from-scratch Tiny
 LLM and agentic systems — taught Socratically (question → predict → run →

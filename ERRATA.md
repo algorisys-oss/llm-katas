@@ -1,4 +1,4 @@
-# Errata & Patch List — *ML/AI Using Python (Socratic Tutorial)*
+# Errata & Patch List — *Build LLM from Scratch (Socratic Tutorial)*
 
 Review target: `ai-ml-using-socratic-teaching.md` (source) / `.pdf`
 Reviewer pass: full read, math + code spot-checked.

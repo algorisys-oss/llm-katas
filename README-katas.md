@@ -1,4 +1,4 @@
-# AI/ML Using Socratic Teaching — Interactive Kata Platform
+# Build LLM from Scratch — Interactive Kata Platform
 
 A **100% static, buildless** kata platform generated from the per-kata Markdown
 tree in [`content/`](content/). Read the concept, answer the Socratic question,
