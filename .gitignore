@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Build intermediates (regenerable via scripts/build.sh)
+build/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Node (yappy lives in a separate repo; only appears when experimenting here)
+node_modules/
+
+# Logs / scratch
+*.log

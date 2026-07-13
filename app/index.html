@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI/ML Using Socratic Teaching — Katas</title>
+
+<!-- CodeMirror (editor) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/python/python.min.js"></script>
+
+<!-- MathJax (formulas) -->
+<script>
+window.MathJax = {
+  tex: { displayMath: [['\\[', '\\]']], inlineMath: [['\\(', '\\)']] },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
+  startup: { typeset: false }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+<!-- Pyodide (Python in the browser) -->
+<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"></script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="brand">
+      <div class="brand-title">AI/ML Katas</div>
+      <div class="brand-sub">Socratic teaching · NumPy → LLMs → agents</div>
+    </div>
+    <input id="search" type="search" placeholder="Filter katas…" autocomplete="off">
+    <div id="progress-bar"><div id="progress-fill"></div><span id="progress-label"></span></div>
+    <nav id="nav"></nav>
+  </aside>
+
+  <main id="main">
+    <header id="topbar">
+      <button id="menu-toggle" title="Toggle sidebar">☰</button>
+      <div id="crumb"></div>
+      <div class="spacer"></div>
+      <span id="kernel-status" class="pill pill-idle" title="Pyodide status">kernel: idle</span>
+      <button id="reset-kernel" title="Clear all variables">Reset kernel</button>
+      <button id="theme-toggle" title="Toggle theme">◐</button>
+    </header>
+
+    <article id="content"><div class="loading">Loading katas…</div></article>
+
+    <footer id="pager">
+      <button id="prev-page">← Previous</button>
+      <label id="complete-toggle"><input type="checkbox" id="complete-check"> Mark complete</label>
+      <button id="next-page">Next →</button>
+    </footer>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
